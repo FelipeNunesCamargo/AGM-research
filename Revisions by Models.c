@@ -4,16 +4,9 @@
 #include <malloc.h>
 
 
-//defines boolean values.
-#ifndef bool 
-typedef enum _bool {
-  false, true
-} bool;
-#endif
-
 //defines the model structure.
 typedef struct {
-    bool** W;
+    int** W;
     int* preferencias;
 } modelo;
 
@@ -42,9 +35,9 @@ double pow(double base, double expoente){
 modelo* cria_e_aloca_modelo(int nvar){
     int nmun= pow(2,nvar);
     modelo* m=(modelo*)calloc(1, sizeof(modelo));
-    m->W=(bool**)calloc(nmun, sizeof(bool*));
+    m->W=(int**)calloc(nmun, sizeof(int*));
     for(int i=0; i<nmun; i++){
-      m->W[i]=(bool*)calloc(nvar, sizeof(bool));}
+      m->W[i]=(int*)calloc(nvar, sizeof(int));}
     int npartes;
     int qppartes;
     for (int i = 0; i < nvar; i++){
@@ -65,7 +58,7 @@ modelo* cria_e_aloca_modelo(int nvar){
 void le_preferecias(modelo* m, int nvar){
     int nmun=pow(2, nvar);
     printf("Tell me, now, the preference function of the model.\n");
-    printf("For each world, write its degree on the preference function. Do not use any punctuation or spaces.\n");
+    printf("For each world, write its degree in the preference function. Do not use any punctuation or spaces.\n");
     printf("Give degree -1 for implausible worlds. Do not use any negative degree for plausible worlds\n");
     int pref;
     for (int i = 0; i < nmun; i++)
@@ -255,10 +248,10 @@ char* mundode(int indice){
 }
 
 //Checks the validity of a non modal formula at a world.
-bool Validade(char* formula, modelo M, int nvar, char* mundo){
+int Validade(char* formula, modelo M, int nvar, char* mundo){
     char* sub;
     char** subs;
-    bool valor1, valor2, valor3;
+    int valor1, valor2, valor3;
     char operador=operador_prin(formula);
     switch (operador)
     {
@@ -344,7 +337,7 @@ void normaliza(modelo* M, int nmun){
     
 int main() {
     printf("BELIEF REVISION FUNCTION *0\n\n");
-    printf("Firs, tell me how many propositional variables you're taking into accont (only the number):");
+    printf("First, tell me how many propositional variables you're taking into accont (only the number):");
     int numero_de_variaveis;
     scanf("%d", &numero_de_variaveis);
     modelo* M = cria_e_aloca_modelo(numero_de_variaveis);
